@@ -67,20 +67,22 @@
           </span>
         </div>
         <div class="modal-content">
-          <form action="/member/join" method="post">
+          <form action="/member/join" method="post" id="join-form">
             <div class="join">
               <p>ID</p>
               <div class="id-div">
-                <input type="text" class="form-control" name="memId">
-                <button type="button" class="btn btn-outline btn-md" onclick="idIsVal(this)">중복검사</button>
+                <input type="text" class="form-control" name="memId" onkeyup="addDisabled()">
+                <button type="button" class="btn btn-outline btn-md" onclick="idIsDup(this)">중복검사</button>
               </div>
               <p id="id-p" class="valigate-p"></p>
               <p>Password</p>
               <input type="password" class="form-control" name="memPw">
+              <p id="pw-p" class="valigate-p invalid"></p>
               <p>Check Password</p>
-              <input type="password" class="form-control">
+              <input type="password" class="form-control" id="confirmPw">
               <p>Name</p>
               <input type="text" class="form-control" name="memName">
+              <p id="name-p" class="valigate-p invalid"></p>
               <p>Tel</p>
               <div class="tel-div">
                 <input type="text" readonly value="010" class="form-control" id="tel1" name="memTel1">
@@ -88,9 +90,10 @@
                 <input type="text" class="form-control" id="tel3" name="memTel3">
                 <input type="hidden" name="memTel">
               </div>
+              <p id="tel-p" class="valigate-p invalid"></p>
               <p>Addres</p>
               <div class="addr-div">
-                <input type="text" class="form-control" name="memAddr" id="mem-addr">
+                <input type="text" class="form-control" name="memAddr" id="mem-addr" readonly onclick="postCode()">
                 <button type="button" class="btn btn-outline btn-md" onclick="postCode()">검색</button>
               </div>
               <input type="text" class="form-control" name="addrDetail">
@@ -99,7 +102,7 @@
                 <input type="radio" name="gender" id="male" checked value="male"><label for="male">male</label>
                 <input type="radio" name="gender" id="female" value="female"><label for="female">female</label>
               </div>
-              <button type="btn" class="btn btn-primary btn-md join-btn" onclick="goJoin(this)">회원가입</button>
+              <button id="join-btn" type="button" class="btn btn-primary btn-md join-btn" onclick="goJoin()" disabled>회원가입</button>
             </div>
           </form>
         </div>
