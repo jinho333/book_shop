@@ -1,0 +1,13 @@
+video{
+  /* 웹브라우저 너비 */
+  width: 100vw;
+  position: relative;
+  /* 부모 기준 중앙에서 시작 */
+  left: 50%;
+  /* 비디오 태그 너비의 50%만큼 이동 */
+  transform: translate(-50%);
+  height: 650px;
+  object-fit: cover;
+  object-position: center bottom;
+
+}

@@ -1,0 +1,68 @@
+body{
+  height: 100vh;
+}
+
+.modal-overlay{
+  z-index: 100;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+
+
+  /* 숨기기 , visibility 애니메이션 적용이 안됨*/
+  visibility: hidden;
+  background-color: rgb(0,0,0, 0.3);
+
+  /* 애니메이션*/
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease ;
+}
+
+.modal-small{width: 300px;}
+.modal-normal{width: 500px;}
+.modal-large{width: 700px;}
+
+.modal-box{
+  background-color: white;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 100px;
+  box-shadow: 0 10px 30px rgb(0, 0, 0, 0.2);
+
+  /* 초기상태 : 작고 위로 살짝 이동 */
+  transform: translateY(-20px) scale(0.9);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.active{
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-overlay.active .modal-box{
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-header{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.close-x{
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content{
+  border-top: 1px solid rgb(230, 230, 230);
+  padding: 12px 0px;
+}
